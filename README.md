@@ -21,3 +21,18 @@ I reviewed a project README against the [Microsoft Style Guide](https://learn.mi
 | **hint #1**: if you encounter problems during installation, try to call command with `sudo` | If installation fails, run the command with `sudo`. | I shortened the condition and started with a verb, following "Revise weak writing" and "Be brief". |
 | **hint #2**: if you still have problems (e.g. with resolving project dependencies), try to call `pip3` instead of `pip` | If the problem persists, use `pip3` instead of `pip`. | I replaced "recall" with "use" to state the action accurately and keep the wording clear. |
 | if you don't use any parameters, you'll enter the shell mode, where you'll be able to use all commands mentioned above | Run `spotifycli` without parameters to enter shell mode and use all commands listed above. | I cut the sentence from 21 words to 14 without losing the shell mode step, following "Be brief" and "Get to the point fast". |
+
+## Open-Source Contributions
+
+### PR #26: Document the port 18080 conflict fix (`manor-os/manor-ai`)
+
+[Pull request #26](https://github.com/manor-os/manor-ai/pull/26) · [Issue #12](https://github.com/manor-os/manor-ai/issues/12) · Status: Open
+
+**Problem:** New users following the Quickstart could not tell whether a page that failed to load at `http://localhost:18080` was caused by a port conflict, how to confirm it, or which settings to update after changing the port.
+
+**What I added** to `docs-site/docs/troubleshooting.md`:
+- Confirmation steps: `docker compose ps`, `docker compose logs --tail=100 manor-web manor-api`, and OS-level port checks (`netstat -ano | findstr :18080` on Windows, `lsof -i :18080` on macOS/Linux).
+- The fix: change the host side of the `manor-web` mapping in `docker-compose.yml` (`"18080:80"` to `"18081:80"`), then align `APP_URL` and `CORS_ALLOWED_ORIGINS` in `.env` with the new port.
+- A note distinguishing this from the `MANOR_DOCKER_NETWORK_PREFIX` subnet conflict, so readers do not mix up the two cases.
+
+**Verification:** Ran `cd docs-site && npm ci && npm run build`; both the English and `zh-Hans` documentation sites built successfully.
