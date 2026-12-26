@@ -36,3 +36,13 @@ I reviewed a project README against the [Microsoft Style Guide](https://learn.mi
 - A note distinguishing this from the `MANOR_DOCKER_NETWORK_PREFIX` subnet conflict, so readers do not mix up the two cases.
 
 **Verification:** Ran `cd docs-site && npm ci && npm run build`; both the English and `zh-Hans` documentation sites built successfully.
+
+### PR #32: Add a troubleshooting guide (`poaspergillus/soroban-events`)
+
+[Pull request #32](https://github.com/poaspergillus/soroban-events/pull/32) · [Issue #5](https://github.com/poaspergillus/soroban-events/issues/5) · Status: Open
+
+**Problem:** The README described features but had no troubleshooting section, so operators had to read `src/` to interpret RPC and runtime errors.
+
+**What I added** in `docs/TROUBLESHOOTING.md`: seven entries, each with symptom, likely cause, what the library already does, and what to change. Every claim cites a file and function in `src/streamer.js`, `src/store.js`, or `src/checkpoint-file.js`. Added a link from `README.md`.
+
+**Verification:** Checked each claim against the cited source files; no credentials or production data in examples.
