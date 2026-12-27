@@ -56,3 +56,13 @@ I reviewed a project README against the [Microsoft Style Guide](https://learn.mi
 **What I changed** in `docs/api.md`: `Values` cell to `number from 0 to 1`; fitted levels as examples in the explanation; a short example showing that a request for `0.85` can return `coverage: 0.9` when that is the next fitted level.
 
 **Verification:** Checked `docs/api.md` against `src/jevalt/engine.py` (`0.0 <= coverage <= 1.0`, `level = next((l for l in fitted if l >= coverage), None)`); `test (3.11)` and `test (3.13)` completed success. `mkdocs build --strict` not run locally.
+
+### PR #1734: Correct uninstall PATH behavior in README (`martin-francois/symphony-trello`)
+
+[Pull request #1734](https://github.com/martin-francois/symphony-trello/pull/1734) · [Issue #1641](https://github.com/martin-francois/symphony-trello/issues/1641) · Status: Open
+
+**Problem:** The README lists "any PATH entry you accepted during install" among the things that stay. `uninstall.sh` removes the block that the installer added to the shell profiles.
+
+**What I changed** in `README.md`: Removed `any PATH entry you accepted during install` from the preserved list; on Linux and macOS, `uninstall.sh` removes the `PATH` block that the installer added, and `uninstall.ps1` has no such step, so on Windows the user `PATH` entry does stay.
+
+**Verification:** Checked the text against issue #1641 and the cited `README.md` and `uninstall.sh`. Documentation lint not run locally.
