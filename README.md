@@ -46,3 +46,13 @@ I reviewed a project README against the [Microsoft Style Guide](https://learn.mi
 **What I added** in `docs/TROUBLESHOOTING.md`: seven entries, each with symptom, likely cause, what the library already does, and what to change. Every claim cites a file and function in `src/streamer.js`, `src/store.js`, or `src/checkpoint-file.js`. Added a link from `README.md`.
 
 **Verification:** Checked each claim against the cited source files; no credentials or production data in examples.
+
+### PR #100: Show the full coverage range in the API table (`mertkayacs/jevalt`)
+
+[Pull request #100](https://github.com/mertkayacs/jevalt/pull/100) · [Issue #96](https://github.com/mertkayacs/jevalt/issues/96) · Status: Merged
+
+**Problem:** The `coverage` row lists only `0.8`, `0.9`, and `0.95` in its Values column, so the table can make valid values such as `0.85` look unsupported.
+
+**What I changed** in `docs/api.md`: `Values` cell to `number from 0 to 1`; fitted levels as examples in the explanation; a short example showing that a request for `0.85` can return `coverage: 0.9` when that is the next fitted level.
+
+**Verification:** Checked `docs/api.md` against `src/jevalt/engine.py` (`0.0 <= coverage <= 1.0`, `level = next((l for l in fitted if l >= coverage), None)`); `test (3.11)` and `test (3.13)` completed success. `mkdocs build --strict` not run locally.
