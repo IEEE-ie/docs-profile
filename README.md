@@ -39,7 +39,7 @@ I reviewed a project README against the [Microsoft Style Guide](https://learn.mi
 
 ### PR #32: Add a troubleshooting guide (`poaspergillus/soroban-events`)
 
-[Pull request #32](https://github.com/poaspergillus/soroban-events/pull/32) · [Issue #5](https://github.com/poaspergillus/soroban-events/issues/5) · Status: Open
+[Pull request #32](https://github.com/poaspergillus/soroban-events/pull/32) · [Issue #5](https://github.com/poaspergillus/soroban-events/issues/5) · Status: Merged
 
 **Problem:** The README described features but had no troubleshooting section, so operators had to read `src/` to interpret RPC and runtime errors.
 
