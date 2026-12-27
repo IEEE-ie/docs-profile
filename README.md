@@ -69,9 +69,14 @@ I reviewed a project README against the [Microsoft Style Guide](https://learn.mi
 
 ### PR #924: Correct top_k_threshold block-processing docs (`lrvx/lrvx`)
 
-[Pull request #924](https://github.com/lrvx/lrvx/pull/924) · [Issue #895](https://github.com/lrvx/lrvx/issues/895) · Status: Open
+[Pull request #924](https://github.com/lrvx/lrvx/pull/924) · [Issue #895](https://github.com/lrvx/lrvx/issues/895) · Status: Merged
 
-**Problem:** `docs/how-to/rolling-thresholds.md` says `lrvx.rolling.top_k_threshold` "collapses the same computation to a single vectorized `np.partition` call along the window axis", and the module docstring in `python/lrvx/rolling.py` says "keeps the work in one BLAS-style call". Both are outdated: the implementation processes windows in blocks.
+**Problem:** `docs/how-to/rolling-thresholds.md` says `lrvx.rolling.top_k_threshold` "collapses the same computation to a single vectorized `np.partition` call along the window axis", and the module docstring in `python/lrvx/rolling.py` says "keeps the work in one BLAS-style call". Both are outdated: the implementation processes windows in blocks. The "Performance" section and the docstring also contain stale timing claims and a reference to `bench/rolling_top_k.py`, which does not exist.
+
+**What I changed** in `docs/how-to/rolling-thresholds.md` and `python/lrvx/rolling.py`: the windows are processed in blocks with a vectorized `np.partition`, because `np.partition` copies its input and one call for all windows would need `(n - window) * window` numbers in memory. Replaced the "Performance" table and paragraph with the maintainer's measured comparison, and removed the stale timing claims and `bench/rolling_top_k.py` reference from both docstrings.
+
+**Verification:** Maintainer `eeiaao` confirmed `the numbers and the texts are right now`, confirmed `bench/rolling_top_k.py` does not exist and this page is not part of `docs/llms-full.txt`; CI passed (24 success, 2 skipped) and the PR was merged. Benchmark and `docs/llms-full.txt` regeneration not run locally.
+
 
 **What I changed** in `docs/how-to/rolling-thresholds.md` and `python/lrvx/rolling.py`: the windows are processed in blocks with a vectorized `np.partition`, because `np.partition` copies its input and one call for all windows would need `(n - window) * window` numbers in memory.
 
