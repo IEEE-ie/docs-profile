@@ -75,4 +75,5 @@ I reviewed a project README against the [Microsoft Style Guide](https://learn.mi
 
 **What I changed** in `docs/how-to/rolling-thresholds.md` and `python/lrvx/rolling.py`: the windows are processed in blocks with a vectorized `np.partition`, because `np.partition` copies its input and one call for all windows would need `(n - window) * window` numbers in memory. Replaced the "Performance" table and paragraph with the maintainer's measured comparison, and removed the stale timing claims and `bench/rolling_top_k.py` reference from both docstrings.
 
-**Verification:** Checked both texts against issue #895 and its `Done when`; the "Performance" section was left unchanged. Benchmark and `docs/llms-full.txt` regeneration not run locally; asked the maintainer to confirm the `bench/rolling_top_k.py` path.
+**Verification:** Maintainer `eeiaao` confirmed `the numbers and the texts are right now`, confirmed `bench/rolling_top_k.py` does not exist and this page is not part of `docs/llms-full.txt`; CI passed (24 success, 2 skipped) and the PR was merged. Benchmark and `docs/llms-full.txt` regeneration not run locally.
+
