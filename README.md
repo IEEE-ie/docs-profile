@@ -66,3 +66,13 @@ I reviewed a project README against the [Microsoft Style Guide](https://learn.mi
 **What I changed** in `README.md`: Removed `any PATH entry you accepted during install` from the preserved list; on Linux and macOS, `uninstall.sh` removes the `PATH` block that the installer added, and `uninstall.ps1` has no such step, so on Windows the user `PATH` entry does stay.
 
 **Verification:** Checked the text against issue #1641 and the cited `README.md` and `uninstall.sh`. Documentation lint not run locally.
+
+### PR #924: Correct top_k_threshold block-processing docs (`lrvx/lrvx`)
+
+[Pull request #924](https://github.com/lrvx/lrvx/pull/924) · [Issue #895](https://github.com/lrvx/lrvx/issues/895) · Status: Open
+
+**Problem:** `docs/how-to/rolling-thresholds.md` says `lrvx.rolling.top_k_threshold` "collapses the same computation to a single vectorized `np.partition` call along the window axis", and the module docstring in `python/lrvx/rolling.py` says "keeps the work in one BLAS-style call". Both are outdated: the implementation processes windows in blocks.
+
+**What I changed** in `docs/how-to/rolling-thresholds.md` and `python/lrvx/rolling.py`: the windows are processed in blocks with a vectorized `np.partition`, because `np.partition` copies its input and one call for all windows would need `(n - window) * window` numbers in memory.
+
+**Verification:** Checked both texts against issue #895 and its `Done when`; the "Performance" section was left unchanged. Benchmark and `docs/llms-full.txt` regeneration not run locally; asked the maintainer to confirm the `bench/rolling_top_k.py` path.
