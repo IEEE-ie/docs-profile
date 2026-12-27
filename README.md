@@ -59,13 +59,13 @@ I reviewed a project README against the [Microsoft Style Guide](https://learn.mi
 
 ### PR #1734: Correct uninstall PATH behavior in README (`martin-francois/symphony-trello`)
 
-[Pull request #1734](https://github.com/martin-francois/symphony-trello/pull/1734) · [Issue #1641](https://github.com/martin-francois/symphony-trello/issues/1641) · Status: Open
+[Pull request #1734](https://github.com/martin-francois/symphony-trello/pull/1734) · [Issue #1641](https://github.com/martin-francois/symphony-trello/issues/1641) · [Merged via #1737](https://github.com/martin-francois/symphony-trello/pull/1737)
 
 **Problem:** The README lists "any PATH entry you accepted during install" among the things that stay. `uninstall.sh` removes the block that the installer added to the shell profiles.
 
 **What I changed** in `README.md`: Removed `any PATH entry you accepted during install` from the preserved list; on Linux and macOS, `uninstall.sh` removes the `PATH` block that the installer added, and `uninstall.ps1` has no such step, so on Windows the user `PATH` entry does stay.
 
-**Verification:** Checked the text against issue #1641 and the cited `README.md` and `uninstall.sh`. Documentation lint not run locally.
+**Verification:** Checked the text against issue #1641 and the cited `README.md` and `uninstall.sh`. Documentation lint was not run locally; the maintainer ran `markdownlint-cli2` on #1737 (218 files, 0 issues) and folded #1734 into #1737 with the original commit author preserved (`f08f60d9`, `IEEE-ie`); #1737 was merged into `main`.
 
 ### PR #924: Correct top_k_threshold block-processing docs (`lrvx/lrvx`)
 
@@ -74,10 +74,5 @@ I reviewed a project README against the [Microsoft Style Guide](https://learn.mi
 **Problem:** `docs/how-to/rolling-thresholds.md` says `lrvx.rolling.top_k_threshold` "collapses the same computation to a single vectorized `np.partition` call along the window axis", and the module docstring in `python/lrvx/rolling.py` says "keeps the work in one BLAS-style call". Both are outdated: the implementation processes windows in blocks. The "Performance" section and the docstring also contain stale timing claims and a reference to `bench/rolling_top_k.py`, which does not exist.
 
 **What I changed** in `docs/how-to/rolling-thresholds.md` and `python/lrvx/rolling.py`: the windows are processed in blocks with a vectorized `np.partition`, because `np.partition` copies its input and one call for all windows would need `(n - window) * window` numbers in memory. Replaced the "Performance" table and paragraph with the maintainer's measured comparison, and removed the stale timing claims and `bench/rolling_top_k.py` reference from both docstrings.
-
-**Verification:** Maintainer `eeiaao` confirmed `the numbers and the texts are right now`, confirmed `bench/rolling_top_k.py` does not exist and this page is not part of `docs/llms-full.txt`; CI passed (24 success, 2 skipped) and the PR was merged. Benchmark and `docs/llms-full.txt` regeneration not run locally.
-
-
-**What I changed** in `docs/how-to/rolling-thresholds.md` and `python/lrvx/rolling.py`: the windows are processed in blocks with a vectorized `np.partition`, because `np.partition` copies its input and one call for all windows would need `(n - window) * window` numbers in memory.
 
 **Verification:** Checked both texts against issue #895 and its `Done when`; the "Performance" section was left unchanged. Benchmark and `docs/llms-full.txt` regeneration not run locally; asked the maintainer to confirm the `bench/rolling_top_k.py` path.
