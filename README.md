@@ -30,12 +30,13 @@ I reviewed a project README against the [Microsoft Style Guide](https://learn.mi
 
 **Problem:** New users following the Quickstart could not tell whether a page that failed to load at `http://localhost:18080` was caused by a port conflict, how to confirm it, or which settings to update after changing the port.
 
-**What I added** to `docs-site/docs/troubleshooting.md`:
+**What I added** to `docs-site/docs/troubleshooting.md` and its Chinese counterpart `docs-site/i18n/zh-Hans/docusaurus-plugin-content-docs/current/troubleshooting.md`:
 - Confirmation steps: `docker compose ps`, `docker compose logs --tail=100 manor-web manor-api`, and OS-level port checks (`netstat -ano | findstr :18080` on Windows, `lsof -i :18080` on macOS/Linux).
 - The fix: change the host side of the `manor-web` mapping in `docker-compose.yml` (`"18080:80"` to `"18081:80"`), then align `APP_URL` and `CORS_ALLOWED_ORIGINS` in `.env` with the new port.
+- The matching Chinese section, using the explicit anchor `{#port-18080-is-already-in-use}` to match the English heading and linking to the existing Chinese `Compose 网络冲突` section, as suggested by the reviewer.
 - A note distinguishing this from the `MANOR_DOCKER_NETWORK_PREFIX` subnet conflict, so readers do not mix up the two cases.
 
-**Verification:** Ran `cd docs-site && npm ci && npm run build`; both the English and `zh-Hans` documentation sites built successfully.
+**Verification:** Ran `cd docs-site && npm ci && npm run build`; both the English and `zh-Hans` documentation sites built successfully (re-verified with a full build after adding the Chinese section). The English commit was approved by the reviewer.
 
 ### PR #32: Add a troubleshooting guide (`poaspergillus/soroban-events`)
 
